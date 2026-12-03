@@ -1,5 +1,8 @@
 import sys
+from pathlib import Path
 
+from PyQt6.QtCore import QStandardPaths
+from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import (
     QApplication,
     QHBoxLayout,
@@ -13,8 +16,29 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+import model
 from model import TrombiProject, lister_projets, verifier_nom
 from trombi_window import TrombiWindow
+
+# Fichiers FOURNIS avec l'application (icône, classifieur de Haar) : ils sont
+# à côté du programme. Path(__file__) et pas os.getcwd() : le répertoire
+# courant dépend de la façon dont le programme est lancé (raccourci,
+# double-clic, terminal...), alors que __file__ désigne toujours ce fichier
+# (ou, une fois compilé par Nuitka, le dossier de l'exécutable).
+DOSSIER_APPLICATION = Path(__file__).parent
+ICONE = DOSSIER_APPLICATION / "assets" / "icone.ico"
+
+
+def dossier_donnees():
+    """Données de l'UTILISATEUR : dans ses Documents.
+
+    Une fois installé dans C:\\Program Files, le programme n'a pas le droit
+    d'écrire dans son propre dossier. QStandardPaths renvoie le vrai dossier
+    Documents, même s'il a été déplacé (OneDrive, autre disque...), ce que
+    Path.home() / "Documents" ne garantit pas.
+    """
+    documents = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DocumentsLocation)
+    return Path(documents) / "Trombinoscopes"
 
 
 class MainWindow(QMainWindow):
@@ -39,6 +63,10 @@ class MainWindow(QMainWindow):
         layout.addWidget(QLabel("Trombinoscopes existants :"))
         layout.addWidget(self.liste)
         layout.addLayout(boutons)
+        emplacement = QLabel(f"Dossier des données : {model.TROMBI_DIR}")
+        emplacement.setStyleSheet("color: gray;")
+        emplacement.setWordWrap(True)
+        layout.addWidget(emplacement)
 
         central = QWidget()
         central.setLayout(layout)
@@ -115,6 +143,10 @@ class MainWindow(QMainWindow):
 
 def main():
     app = QApplication(sys.argv)
+    app.setApplicationName("Trombinoscope")
+    app.setWindowIcon(QIcon(str(ICONE)))  # icône de toutes les fenêtres
+    # À faire avant de créer la fenêtre : elle liste aussitôt les trombinoscopes.
+    model.TROMBI_DIR = dossier_donnees()
     fenetre = MainWindow()
     fenetre.show()
     sys.exit(app.exec())

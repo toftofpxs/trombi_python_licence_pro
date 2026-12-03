@@ -4,7 +4,8 @@ import pickle
 from pathlib import Path
 
 # Dossier racine où sont rangés tous les trombinoscopes.
-# (Il faudra le déplacer dans les Documents de l'utilisateur à l'étape 8.)
+# Valeur par défaut seulement : main.py la remplace au démarrage par le dossier
+# Documents/Trombinoscopes de l'utilisateur (voir dossier_donnees()).
 TROMBI_DIR = Path(__file__).parent / "trombi"
 
 # Caractères interdits dans un nom de dossier Windows.

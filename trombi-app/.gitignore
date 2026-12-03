@@ -10,3 +10,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Rapports de Nuitka en cas d'échec
+nuitka-crash-report.xml

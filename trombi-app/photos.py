@@ -9,7 +9,8 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
-# Fichier fourni avec l'application (il faudra revoir ce chemin à l'étape 8).
+# Fichier FOURNI avec l'application : à côté du programme (Path(__file__),
+# pas os.getcwd()). Nuitka le copie dans main.dist/assets/ (--include-data-dir).
 HAARCASCADE = Path(__file__).parent / "assets" / "haarcascade_frontalface_default.xml"
 
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
