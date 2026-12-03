@@ -66,6 +66,9 @@ class TrombiProject:
         self.photos = []  # liste de noms de fichiers photo
         self.crops = {}  # nom de photo -> cadre (x, y, largeur, hauteur) dans l'original
         self.alertes = {}  # nom de photo -> message (aucun visage, plusieurs visages...)
+        # Réglages de l'export Word, retenus d'une fois sur l'autre.
+        self.titre_export = ""  # vide = nom du trombinoscope
+        self.nb_colonnes = 5
 
     def folder(self, base_dir=None):
         """Dossier du projet : trombi/<nom_du_trombi>/"""

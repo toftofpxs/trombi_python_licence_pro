@@ -4,6 +4,7 @@ from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import QLabel, QMainWindow, QMessageBox, QTabWidget
 
 from onglet_etudiants import OngletEtudiants
+from onglet_export import OngletExport
 from onglet_organisation import OngletOrganisation
 from onglet_photos import OngletPhotos
 
@@ -25,8 +26,8 @@ class TrombiWindow(QMainWindow):
         self.onglets.addTab(self.onglet_photos, "Photos")
         self.onglet_organisation = OngletOrganisation(projet)
         self.onglets.addTab(self.onglet_organisation, "Organisation")
-        # Onglet encore vide : on le remplira à l'étape 7.
-        self.onglets.addTab(QLabel("Onglet « Export » : à venir"), "Export")
+        self.onglet_export = OngletExport(projet)
+        self.onglets.addTab(self.onglet_export, "Export")
         self.setCentralWidget(self.onglets)
 
         # Les onglets Étudiants et Photos modifient le projet : on reconstruit
@@ -36,6 +37,8 @@ class TrombiWindow(QMainWindow):
     def onglet_affiche(self, indice):
         if self.onglets.widget(indice) is self.onglet_organisation:
             self.onglet_organisation.rafraichir()
+        elif self.onglets.widget(indice) is self.onglet_export:
+            self.onglet_export.maj_infos()  # le nombre d'étudiants a pu changer
 
     def closeEvent(self, event):
         """Redéfinition de QWidget.closeEvent : Qt l'appelle quand la fenêtre
