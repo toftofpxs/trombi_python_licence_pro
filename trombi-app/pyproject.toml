@@ -1,0 +1,27 @@
+[project]
+name = "trombi-app"
+version = "0.1.0"
+description = "Création de trombinoscopes à partir d'un fichier Excel et de photos"
+readme = "README.md"
+authors = [
+    { name = "toftofpxs", email = "nassimmezoughi5@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "opencv-python-headless<5",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "pyqt6>=6.12.1",
+    "python-docx>=1.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "nuitka>=4.4.1",
+    "pytest>=9.2.0",
+]

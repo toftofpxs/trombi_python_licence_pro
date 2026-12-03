@@ -1,0 +1,12 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+dist/
+
+# Données des trombinoscopes (photos d'étudiants : à ne pas versionner)
+trombi/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
